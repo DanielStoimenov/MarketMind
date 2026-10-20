@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FacioQuo.Stock.Indicators" Version="3.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\MarketMind.Application\MarketMind.Application.csproj" />
     <ProjectReference Include="..\MarketMind.Domain\MarketMind.Domain.csproj" />
   </ItemGroup>

@@ -17,7 +17,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MarketMind.Workers", "Marke
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MarketMind.Api", "MarketMind.Api\MarketMind.Api.csproj", "{1AEE6A8A-520A-4C8D-BA3C-32B0BF0618FC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RiskCalculator", "RiskCalculator\RiskCalculator.csproj", "{604FAEBD-0A92-4722-9B79-CCF74FE656C2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RiskCalculator", "RiskCalculator\RiskCalculator.csproj", "{604FAEBD-0A92-4722-9B79-CCF74FE656C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{29E2B82C-EBC2-49F8-B956-BCB527E8DE27}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -57,6 +59,10 @@ Global
 		{604FAEBD-0A92-4722-9B79-CCF74FE656C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{604FAEBD-0A92-4722-9B79-CCF74FE656C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{604FAEBD-0A92-4722-9B79-CCF74FE656C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29E2B82C-EBC2-49F8-B956-BCB527E8DE27}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29E2B82C-EBC2-49F8-B956-BCB527E8DE27}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29E2B82C-EBC2-49F8-B956-BCB527E8DE27}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29E2B82C-EBC2-49F8-B956-BCB527E8DE27}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
