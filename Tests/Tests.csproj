@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\MarketMind.Agents\MarketMind.Agents.csproj" />
     <ProjectReference Include="..\MarketMind.Domain\MarketMind.Domain.csproj" />
     <ProjectReference Include="..\MarketMind.Infrastructure\MarketMind.Infrastructure.csproj" />
   </ItemGroup>
