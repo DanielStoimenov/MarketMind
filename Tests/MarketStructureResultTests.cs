@@ -155,6 +155,146 @@ public class MarketStructureResultTests
                 default));
     }
 
+    [Fact]
+    public void Constructor_WhenSwingPointBelongsToDifferentAsset_ThrowsArgumentException()
+    {
+        // Arrange
+        var differentAssetId = Guid.NewGuid();
+
+        var previousHigh = CreateSwingPoint(100, SwingPointType.High, 1);
+        var latestHigh = CreateSwingPoint(110, SwingPointType.High, 3, differentAssetId);
+        var previousLow = CreateSwingPoint(90, SwingPointType.Low, 2);
+        var latestLow = CreateSwingPoint(95, SwingPointType.Low, 4);
+
+        // Act & Assert
+        Assert.Throws<ArgumentException>(() =>
+            new MarketStructureResult(
+                AssetId,
+                TrendDirection.Bullish,
+                previousHigh,
+                latestHigh,
+                previousLow,
+                latestLow,
+                StartDate.AddDays(4)));
+    }
+
+
+    [Fact]
+    public void Constructor_WhenPreviousHighIsNotHigh_ThrowsArgumentException()
+    {
+        var previousHigh = CreateSwingPoint(100, SwingPointType.Low, 1);
+        var latestHigh = CreateSwingPoint(110, SwingPointType.High, 3);
+        var previousLow = CreateSwingPoint(90, SwingPointType.Low, 2);
+        var latestLow = CreateSwingPoint(95, SwingPointType.Low, 4);
+
+        Assert.Throws<ArgumentException>(() =>
+            new MarketStructureResult(
+                AssetId,
+                TrendDirection.Bullish,
+                previousHigh,
+                latestHigh,
+                previousLow,
+                latestLow,
+                StartDate.AddDays(4)));
+    }
+
+    [Fact]
+    public void Constructor_WhenLatestHighIsNotHigh_ThrowsArgumentException()
+    {
+        var previousHigh = CreateSwingPoint(100, SwingPointType.High, 1);
+        var latestHigh = CreateSwingPoint(110, SwingPointType.Low, 3);
+        var previousLow = CreateSwingPoint(90, SwingPointType.Low, 2);
+        var latestLow = CreateSwingPoint(95, SwingPointType.Low, 4);
+
+        Assert.Throws<ArgumentException>(() =>
+            new MarketStructureResult(
+                AssetId,
+                TrendDirection.Bullish,
+                previousHigh,
+                latestHigh,
+                previousLow,
+                latestLow,
+                StartDate.AddDays(4)));
+    }
+
+    [Fact]
+    public void Constructor_WhenPreviousLowIsNotLow_ThrowsArgumentException()
+    {
+        var previousHigh = CreateSwingPoint(100, SwingPointType.High, 1);
+        var latestHigh = CreateSwingPoint(110, SwingPointType.High, 3);
+        var previousLow = CreateSwingPoint(90, SwingPointType.High, 2);
+        var latestLow = CreateSwingPoint(95, SwingPointType.Low, 4);
+
+        Assert.Throws<ArgumentException>(() =>
+            new MarketStructureResult(
+                AssetId,
+                TrendDirection.Bullish,
+                previousHigh,
+                latestHigh,
+                previousLow,
+                latestLow,
+                StartDate.AddDays(4)));
+    }
+
+    [Fact]
+    public void Constructor_WhenLatestLowIsNotLow_ThrowsArgumentException()
+    {
+        var previousHigh = CreateSwingPoint(100, SwingPointType.High, 1);
+        var latestHigh = CreateSwingPoint(110, SwingPointType.High, 3);
+        var previousLow = CreateSwingPoint(90, SwingPointType.Low, 2);
+        var latestLow = CreateSwingPoint(95, SwingPointType.High, 4);
+
+        Assert.Throws<ArgumentException>(() =>
+            new MarketStructureResult(
+                AssetId,
+                TrendDirection.Bullish,
+                previousHigh,
+                latestHigh,
+                previousLow,
+                latestLow,
+                StartDate.AddDays(4)));
+    }
+
+
+    [Fact]
+    public void Constructor_WhenPreviousHighIsAfterLatestHigh_ThrowsArgumentException()
+    {
+        var previousHigh = CreateSwingPoint(100, SwingPointType.High, 3);
+        var latestHigh = CreateSwingPoint(110, SwingPointType.High, 1);
+        var previousLow = CreateSwingPoint(90, SwingPointType.Low, 2);
+        var latestLow = CreateSwingPoint(95, SwingPointType.Low, 4);
+
+        Assert.Throws<ArgumentException>(() =>
+            new MarketStructureResult(
+                AssetId,
+                TrendDirection.Bullish,
+                previousHigh,
+                latestHigh,
+                previousLow,
+                latestLow,
+                StartDate.AddDays(4)));
+    }
+
+    [Fact]
+    public void Constructor_WhenPreviousLowIsAfterLatestLow_ThrowsArgumentException()
+    {
+        var previousHigh = CreateSwingPoint(100, SwingPointType.High, 1);
+        var latestHigh = CreateSwingPoint(110, SwingPointType.High, 3);
+        var previousLow = CreateSwingPoint(90, SwingPointType.Low, 4);
+        var latestLow = CreateSwingPoint(95, SwingPointType.Low, 2);
+
+        Assert.Throws<ArgumentException>(() =>
+            new MarketStructureResult(
+                AssetId,
+                TrendDirection.Bullish,
+                previousHigh,
+                latestHigh,
+                previousLow,
+                latestLow,
+                StartDate.AddDays(4)));
+    }
+
+
     private static List<SwingPoint> CreateValidSwingPoints()
     {
         return new List<SwingPoint>
@@ -169,10 +309,11 @@ public class MarketStructureResultTests
     private static SwingPoint CreateSwingPoint(
         decimal price,
         SwingPointType type,
-        int day)
+        int day,
+        Guid? assetId = null)
     {
         return new SwingPoint(
-            AssetId,
+            assetId ?? AssetId,
             StartDate.AddDays(day),
             Timeframe.OneDay,
             price,

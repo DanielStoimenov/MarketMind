@@ -1,5 +1,5 @@
-﻿
-using MarketMind.Domain.MarketData;
+﻿using MarketMind.Domain.MarketData;
+using MarketMind.Domain.MarketData.Enums;
 using MarketMind.Domain.TechnicalAnalysis.Enums;
 
 namespace MarketMind.Domain.TechnicalAnalysis.MarketStructure;
@@ -33,11 +33,40 @@ public class MarketStructureResult
             throw new ArgumentException("Invalid trend direction");
         }
 
-
         ArgumentNullException.ThrowIfNull(previousHigh);
         ArgumentNullException.ThrowIfNull(latestHigh);
         ArgumentNullException.ThrowIfNull(previousLow);
         ArgumentNullException.ThrowIfNull(latestLow);
+
+        if (previousHigh.AssetId != assetId ||
+            latestHigh.AssetId != assetId ||
+            previousLow.AssetId != assetId ||
+            latestLow.AssetId != assetId)
+        {
+            throw new ArgumentException("All swing points must belong to the same asset.");
+        }
+
+        if (previousHigh.Type != SwingPointType.High ||
+            latestHigh.Type != SwingPointType.High)
+        {
+            throw new ArgumentException("PreviousHigh and LatestHigh must be of type High.");
+        }
+
+        if (previousLow.Type != SwingPointType.Low ||
+            latestLow.Type != SwingPointType.Low)
+        {
+            throw new ArgumentException("PreviousLow and LatestLow must be of type Low.");
+        }
+
+        if (previousHigh.Timestamp >= latestHigh.Timestamp)
+        {
+            throw new ArgumentException("PreviousHigh must have an earlier timestamp than LatestHigh.");
+        }
+
+        if (previousLow.Timestamp >= latestLow.Timestamp)
+        {
+            throw new ArgumentException("PreviousLow must have an earlier timestamp than LatestLow.");
+        }
 
         if (timestamp == default) 
         {
