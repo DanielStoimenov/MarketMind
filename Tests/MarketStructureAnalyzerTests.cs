@@ -3,7 +3,7 @@ using MarketMind.Domain.MarketData;
 using MarketMind.Domain.MarketData.Enums;
 using MarketMind.Domain.TechnicalAnalysis.Enums;
 
-namespace Tests.MarketIntelligence;
+namespace Tests;
 
 public class MarketStructureAnalyzerTests
 {
