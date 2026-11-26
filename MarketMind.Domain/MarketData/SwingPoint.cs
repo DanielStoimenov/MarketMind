@@ -5,6 +5,12 @@ namespace MarketMind.Domain.MarketData;
 
 public class SwingPoint : ValueObject
 {
+    public Guid AssetId { get; }
+    public DateTime Timestamp { get; }
+    public Timeframe Timeframe { get; }
+    public decimal Price { get; }
+    public SwingPointType Type { get; }
+
     public SwingPoint(Guid assetId, DateTime timestamp, Timeframe timeframe, decimal price, SwingPointType type)
     {
         if (assetId == Guid.Empty)
@@ -28,12 +34,6 @@ public class SwingPoint : ValueObject
         Price = price;
         Type = type;
     }
-
-    public Guid AssetId { get; }
-    public DateTime Timestamp { get; }
-    public Timeframe Timeframe { get; }
-    public decimal Price { get; }
-    public SwingPointType Type { get; }
 
     protected override IEnumerable<object> GetEqualityComponents()
     {
